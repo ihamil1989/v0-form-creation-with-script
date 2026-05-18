@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Phone } from "lucide-react"
 
 export default function ContactForm() {
@@ -12,6 +13,7 @@ export default function ContactForm() {
     name: "",
     email: "",
     phone: "",
+    sms_consent: false,
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -117,6 +119,19 @@ export default function ContactForm() {
                 onChange={handleChange}
                 required
               />
+            </div>
+
+            <div className="flex items-start space-x-3">
+              <Checkbox
+                id="sms_consent"
+                checked={formData.sms_consent}
+                onCheckedChange={(checked) =>
+                  setFormData((prev) => ({ ...prev, sms_consent: checked === true }))
+                }
+              />
+              <Label htmlFor="sms_consent" className="text-sm leading-relaxed cursor-pointer">
+                I consent to receive SMS text messages
+              </Label>
             </div>
 
             <Button type="submit" className="w-full" disabled={isSubmitting}>
